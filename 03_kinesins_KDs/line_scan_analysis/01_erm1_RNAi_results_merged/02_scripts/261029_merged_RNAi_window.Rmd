@@ -385,7 +385,7 @@ linescan_individual <- ggplot(
 ) +
   geom_line(
     alpha = 0.6,
-    linewidth = 0.8
+    linewidth = 0.3
   ) +
   scale_color_manual(
     values = c(
@@ -398,8 +398,7 @@ linescan_individual <- ggplot(
     )
   ) +
   facet_grid(
-    treatment ~ .,
-    switch = "y" 
+    treatment ~ .
   ) +
   labs(
     title = "Individual normalized line scans — all treatments",
@@ -408,7 +407,6 @@ linescan_individual <- ggplot(
     color = NULL
   ) +
   theme_bw(base_size = 18) +
-scale_y_continuous(position = "right") +
 theme(
   strip.text = element_text(face = "bold", size = 22),
   strip.background = element_rect(fill = "white"),
@@ -419,8 +417,8 @@ theme(
   axis.title = element_text(size = 24, face = "bold"),
   axis.text = element_text(size = 20, color = "black"),
   plot.title = element_text(size = 24, face = "bold"),
-  panel.spacing = unit(0.5, "lines"),
-  aspect.ratio = 0.5
+  panel.spacing = unit(0.05, "lines"),
+  aspect.ratio = 0.3
 )
 
 linescan_individual
@@ -671,7 +669,16 @@ p_merged <- ggplot(foldChange_calc,
 
 p_merged
 ```
-```{r boxplot_merged, fig.height = 8, fig.width = 3}
+```{r boxplot_merged}
+kinesin_treatments <- c("L4440", "klp-9", "bmk-1", "klp-18", "klp-19", "unc-116")
+#kinesin_treatments <- c("L4440", "klp-9", "bmk-1", "klp-18",  "klp-19", "unc-116")
+
+
+foldChange_calc <- foldChange_calc %>%
+  mutate(
+    channel = factor(channel, levels = c("ch2", "ch1")),
+    treatment = factor(treatment, levels = kinesin_treatments)
+  )
 p_merged <- ggplot(foldChange_calc,
                    aes(x = treatment,
                        y = log2_fc,
@@ -691,7 +698,7 @@ p_merged <- ggplot(foldChange_calc,
     alpha = 0.7
   ) +
   scale_fill_manual(
-    values = c("ch1" = "#1a6fa0", "ch2" = "magenta"),
+    values = c("ch1" = "darkgray", "ch2" = "#c14b84"),
     labels = channel_labels
   ) +
   scale_color_manual(
@@ -699,7 +706,7 @@ p_merged <- ggplot(foldChange_calc,
     guide = "none"
   ) +
   scale_y_continuous(
-    limits = c(-0.5, 1.5),
+    limits = c(-0.0, 1.5),
     position = "right"
   ) +
   geom_hline(
@@ -707,32 +714,42 @@ p_merged <- ggplot(foldChange_calc,
     linetype = "dashed",
     color = "black"
   ) +
+  coord_flip() +
+  facet_grid(treatment ~ ., scales = "free_y", space = "free_y") +
   labs(
     title = "log2 enrichment at position 0 vs ±100",
     x = "Treatment",
     y = "log2 (intensity at 0 / mean intensity at ±100)",
     fill = NULL
   ) +
-  coord_flip() +
-  theme_classic(base_size = 12) +
-  theme(
-    axis.text.y = element_text(face = "italic"),
-    legend.position = "top"
+  theme_classic(base_size = 18) +
+theme_classic(base_size = 18) +
+theme(
+  axis.text.x = element_text(size = 20),
+  axis.text.y = element_text(size = 20, face = "italic", angle = 90),
+  axis.title.x = element_text(size = 24, face = "bold"),
+  axis.title.y = element_text(size = 24, face = "bold"),
+  legend.position = "top",
+  panel.border = element_rect(
+    color = "black",
+    fill = NA,
+    linewidth = 0.8
   )
-
+)
 p_merged
 
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 ggsave(
-  filename = file.path(output_dir, "merged_boxplot.svg"),
+  filename = paste0("../03_output/", format(Sys.Date(), "%Y%m%d"),"merged_boxplot.svg"),
   plot = p_merged,
-  width = 3,
-  height = 8,
+  width = 4,
+  height = 12,
   units = "in",
   device = "svg",
   bg = "white"
 )
+
 
 
 ```

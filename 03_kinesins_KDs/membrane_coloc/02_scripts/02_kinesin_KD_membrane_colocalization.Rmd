@@ -128,7 +128,7 @@ ggplot(df_long, aes(x = subdirectory, y = log2_enrichment, fill = mRNA)) +
     limits = c(-2, 2),
     breaks = seq(-2, 2, by = 0.5)
   ) +
-  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_hline(yintercept = 0.5, linetype = "dashed") +
   labs(y = "log2 membrane enrichment (area-normalized)", x = NULL) +
   theme_classic(base_size = 16) +
   theme(

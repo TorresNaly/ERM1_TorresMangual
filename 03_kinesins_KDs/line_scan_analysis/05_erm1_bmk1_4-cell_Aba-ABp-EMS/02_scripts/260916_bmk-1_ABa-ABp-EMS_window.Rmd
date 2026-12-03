@@ -753,6 +753,130 @@ d_window <- ggplot(data = fc_window, aes(x = as.factor(channel), y = log2_fc_win
 d_window
 ```
 
+```{r}
+d_window <- ggplot(
+  data = fc_window,
+  aes(x = treatment, y = log2_fc_window, fill = channel)
+) +
+  geom_boxplot(
+    outlier.shape = NA,
+    position = position_dodge(width = 0.8),
+    width = 0.7
+  ) +
+  geom_jitter(
+    aes(color = channel),
+    position = position_jitterdodge(
+      jitter.width = 0.15,
+      dodge.width = 0.8
+    ),
+    alpha = 0.6,
+    size = 1.5
+  ) +
+  scale_y_continuous(limits = c(0.0, 1.0)) +
+  geom_hline(yintercept = 0.35, linetype = "dashed") +
+  scale_fill_manual(
+    values = c("ch1" = "black", "ch2" = "#2189ce"),
+    labels = c("ch1" = "set-3", "ch2" = "erm-1")
+  ) +
+  scale_color_manual(
+    values = c("ch1" = "black", "ch2" = "#2189ce"),
+    labels = c("ch1" = "set-3", "ch2" = "erm-1")
+  ) +
+  scale_x_discrete(
+    labels = c("L4440" = "L4440 control", "bmk-1" = "bmk-1 RNAi")
+  ) +
+  labs(
+    x = "Treatment",
+    y = "log2 FoldChange Enrichment of mRNA",
+    fill = "mRNA",
+    color = "mRNA"
+  ) +
+  coord_flip() +
+  theme_classic(base_size = 12)
+
+d_window
+```
+
+```{r}
+d_window <- ggplot(
+  data = fc_window,
+  aes(x = treatment, y = log2_fc_window, fill = channel)
+) +
+  geom_boxplot(
+    outlier.shape = NA,
+    position = position_dodge(width = 0.8),
+    width = 0.7
+  ) +
+  geom_jitter(
+    aes(color = channel),
+    position = position_jitterdodge(
+      jitter.width = 0.15,
+      dodge.width = 0.8
+    ),
+    alpha = 0.6,
+    size = 1.5
+  ) +
+  scale_y_continuous(limits = c(0.0, 1.0)) +
+  geom_hline(yintercept = 0.35, linetype = "dashed") +
+  scale_fill_manual(
+    values = c("ch1" = "black", "ch2" = "#2189ce"),
+    labels = c("ch1" = "set-3", "ch2" = "erm-1")
+  ) +
+  scale_color_manual(
+    values = c("ch1" = "black", "ch2" = "#2189ce"),
+    labels = c("ch1" = "set-3", "ch2" = "erm-1")
+  ) +
+  scale_x_discrete(
+    labels = c("L4440" = "L4440 control", "bmk-1" = "bmk-1 RNAi")
+  ) +
+  labs(
+    x = "Treatment",
+    y = "log2 FoldChange Enrichment of mRNA",
+    fill = "mRNA",
+    color = "mRNA"
+  ) +
+  coord_flip() +
+  facet_grid(rows = vars(treatment), scales = "free_y", space = "free") +
+  theme_classic(base_size = 12) +
+  theme(
+    panel.spacing.y = unit(1.2, "cm"),
+    axis.text = element_text(size = 16),
+    axis.title = element_text(size = 16),
+    strip.text.y = element_text(size = 15, face = "bold")
+  )
+
+d_window
+```
+
+
+```{r}
+d_window <- d_window +
+  scale_x_discrete(
+    limits = c("bmk-1", "L4440"),
+    labels = c(
+      "L4440" = "L4440 control",
+      "bmk-1" = "bmk-1 RNAi"
+    )
+  ) +
+  theme(
+    axis.text = element_text(size = 16),
+    axis.title = element_text(size = 16),
+    legend.text = element_text(size = 14),
+    legend.title = element_text(size = 15)
+  )
+
+d_window
+
+ggsave(
+  "../03_output/261106_bmk1_window_boxplot.svg",
+  plot = d_window,
+  width = 8,
+  height = 5,
+  device = "svg"
+)
+
+
+```
 
 
 ### Summary stats
